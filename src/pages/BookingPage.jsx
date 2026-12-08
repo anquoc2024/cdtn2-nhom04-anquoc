@@ -17,7 +17,7 @@ const readDraft = () => { try { return JSON.parse(sessionStorage.getItem(DRAFT))
 export default function BookingPage() {
   const { user } = useAuth()
   const { store } = useOutletContext() ?? {}
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const nav = useNavigate()
   const draft = useMemo(readDraft, [])
 
@@ -27,7 +27,9 @@ export default function BookingPage() {
   const [date, setDate] = useState(draft.date ?? null)
   const [slot, setSlot] = useState(draft.slot ?? null)
   const [note, setNote] = useState(draft.note ?? '')
-  const [step, setStep] = useState(Number(params.get('buoc') ?? draft.step ?? 0))
+  // BUG-04: đến từ ?mau= hoặc ?dichvu= thì luôn mở bước 1 để khách xem lại dịch vụ
+  const fromLink = params.has('mau') || params.has('dichvu')
+  const [step, setStep] = useState(fromLink ? 0 : Number(params.get('buoc') ?? draft.step ?? 0))
   const [picker, setPicker] = useState(false)
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
@@ -37,9 +39,10 @@ export default function BookingPage() {
   useEffect(() => {
     catalogService.getServices().then((r) => setServices(r.data ?? []))
     const sid = Number(params.get('dichvu'))
-    if (sid) setSelected((xs) => (xs.includes(sid) ? xs : [...xs, sid]))
+    if (sid) { setSelected((xs) => (xs.includes(sid) ? xs : [...xs, sid])); setSlot(null) }
     const did = Number(params.get('mau'))
-    if (did) chooseDesign(did)
+    if (did) chooseDesign(did, { replace: true })   // mẫu chọn từ trang Mẫu nail thay dịch vụ của bản nháp cũ
+    if (fromLink) setParams({}, { replace: true })   // tải lại trang không áp dụng lại tham số
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -53,11 +56,12 @@ export default function BookingPage() {
   const slotMinutes = store?.slotMinutes ?? 30
   const duration = Math.ceil(rawMinutes / slotMinutes) * slotMinutes
 
-  async function chooseDesign(id) {
+  async function chooseDesign(id, { replace = false } = {}) {
     const r = await catalogService.getDesign(id)
     if (!r.data) return
     setDesign({ id: r.data.id, name: r.data.name, imageUrl: r.data.imageUrl })
-    setSelected((xs) => Array.from(new Set([...xs, ...r.data.services.map((s) => s.id)])))   // dịch vụ đi kèm mẫu
+    const ids = r.data.services.map((s) => s.id)                                         // dịch vụ đi kèm mẫu
+    setSelected((xs) => (replace ? ids : Array.from(new Set([...xs, ...ids]))))
     setSlot(null)
     setPicker(false)
   }
