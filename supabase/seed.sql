@@ -39,11 +39,11 @@ from (values
   ('Mắt mèo',      'Mắt mèo bạc',             'Ánh kim bạc chạy theo góc nhìn.',                    '/designs/05-cateye-silver.svg', 200000),
   ('Mắt mèo',      'Mắt mèo rượu vang',       'Đỏ rượu vang ánh kim, sang và nổi.',                 '/designs/06-cateye-wine.svg', 200000),
   ('Đính đá',      'Đính đá gốc móng',        'Nền hồng nhạt, đá nhỏ ở gốc móng.',                  '/designs/07-gem-base.svg',   330000),
-  ('Đính đá',      'Ngọc trai và nơ',         'Ngọc trai, nơ nhỏ trên nền trắng sữa.',              '/designs/08-pearl.svg',      360000),
+  ('Đính đá',      'Ngọc trai và nơ',         'Ngọc trai, nơ nhỏ trên nền trắng sữa.',              '/designs/08-pearl.svg',      330000),
   ('Vẽ họa tiết',  'Hoa nhí',                 'Hoa nhí vẽ tay trên nền kem.',                       '/designs/09-flowers.svg',    400000),
   ('Vẽ họa tiết',  'Vân đá cẩm thạch',        'Vân đá xám trắng, viền nhũ vàng.',                   '/designs/10-marble.svg',     400000),
   ('Cô dâu',       'Cô dâu trắng ngọc',       'Trắng ngọc, đá và nhũ – cho ngày cưới.',             '/designs/11-bridal.svg',     480000),
-  ('Cô dâu',       'Hồng cưới nhũ vàng',      'Hồng nude, nhũ vàng mảnh ở đầu móng.',               '/designs/12-blush-gold.svg', 420000)
+  ('Cô dâu',       'Hồng cưới nhũ vàng',      'Hồng nude, nhũ vàng mảnh ở đầu móng.',               '/designs/12-blush-gold.svg', 400000)
 ) as d(cat, name, description, image, price)
 join public.design_categories c on c.name = d.cat;
 
