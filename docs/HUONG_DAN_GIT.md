@@ -13,28 +13,19 @@
 
 Cần làm song song hai việc thì tạo thêm nhánh bắt đầu bằng tên mình: `rasphone/PB.23-chan-lich`.
 
-**Khải** là chủ repo: tạo repo, duyệt và gộp PR. Không ai push thẳng lên `main` hay `develop`.
+Repository của nhóm: <https://github.com/anquoc2024/cdtn2-nhom04-anquoc> (Public), tạo dưới tài khoản GitHub của Thái An Quốc; ba thành viên còn lại là collaborator. **Khải** duyệt và gộp PR. Không ai push thẳng lên `main` hay `develop`.
 
-Thay `<khai>` bằng tài khoản GitHub của Khải.
+## 1. Thiết lập repository (đã làm, chỉ để tham khảo)
 
-## 1. Khải: tạo repo từ file bundle (làm 1 lần)
-
-1. Trên GitHub tạo repo **Public**, **trống** (không tick README, .gitignore, license). Settings → Collaborators: mời 3 thành viên.
-2. Trên máy:
-   ```bash
-   git clone nailcare.bundle nailcare
-   cd nailcare
-   git remote set-url origin https://github.com/<khai>/nailcare.git
-   git push -u origin --all
-   ```
-   Lệnh cuối đẩy lên cả `main`, `develop` và 4 nhánh thành viên.
+1. Repo Public, mời 3 thành viên làm collaborator (Settings → Collaborators).
+2. Có đủ các nhánh `main`, `develop`, `quoc`, `khai`, `rasphone`, `mingbouppha`.
 3. Settings → Branches → Add branch protection rule cho `main`, rồi cho `develop`: tick “Require a pull request before merging”.
-4. Gửi đường dẫn repo vào nhóm Zalo; ghi vào Nhật ký và báo cáo.
+4. Đường dẫn repo đã ghi vào Nhật ký và báo cáo.
 
 ## 2. Mỗi thành viên: lấy code (làm 1 lần)
 
 ```bash
-git clone https://github.com/<khai>/nailcare.git
+git clone https://github.com/anquoc2024/cdtn2-nhom04-anquoc.git nailcare
 cd nailcare
 git config user.name  "Họ và tên đầy đủ"
 git config user.email "email đã gắn với tài khoản GitHub của mình"
@@ -42,7 +33,7 @@ git switch rasphone          # thay bằng nhánh của mình: quoc, khai, rasph
 npm install
 ```
 
-Email phải trùng với một email đã xác minh trong tài khoản GitHub của mình (Settings → Emails), để commit hiện đúng tên người làm. Bảng email commit của từng thành viên nằm trong Configuration Management Plan v1.0 của nhóm.
+Email phải trùng với một email đã xác minh trong tài khoản GitHub của mình (Settings → Emails), để commit hiện đúng tên người làm. Bảng email commit của từng thành viên nằm trong Configuration Management Plan v1.2 của nhóm.
 
 ## 3. Mỗi lần làm việc
 

@@ -44,7 +44,7 @@ public/designs/                           Hình minh họa cho 12 mẫu nail tro
 Cần Node.js 20 trở lên.
 
 1. **Tạo dự án Supabase** (supabase.com, gói miễn phí).
-   - SQL Editor → chạy lần lượt 4 file trong `supabase/migrations/` theo thứ tự tên, rồi chạy `supabase/seed.sql`.
+   - SQL Editor → chạy lần lượt 5 file trong `supabase/migrations/` theo thứ tự tên (file thứ 5, `20261208000100_cancel_my_booking_seen.sql`, là bản sửa BUG-05), rồi chạy `supabase/seed.sql`.
    - Authentication → Sign In / Providers → Email: **tắt “Confirm email”** (máy chủ email mặc định của Supabase chỉ gửi được rất ít thư).
 2. **Cấu hình:** sao chép `.env.example` thành `.env.local` và điền `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (Project Settings → API).
 3. **Cài và chạy:**
