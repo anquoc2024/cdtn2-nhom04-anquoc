@@ -85,6 +85,7 @@ function DesignForm({ form, cats, services, onClose, onSaved }) {
     const r = await adminService.uploadImage(fl)
     setBusy('')
     if (r.error) return setErr(r.error)
+    setErr(null)                                     // BUG-07: bỏ báo lỗi của tệp chọn trước
     setD((x) => ({ ...x, imageUrl: r.data }))
   }
   async function save() {
